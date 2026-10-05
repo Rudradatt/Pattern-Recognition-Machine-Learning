@@ -2,17 +2,12 @@ import numpy as np
 
 
 def norm(x: np.ndarray) -> float:
-    """Euclidean (L2) norm: sqrt(sum(x_i^2))"""
     return np.sqrt(np.sum(x ** 2))
 
-
 def inner_product(x1: np.ndarray, x2: np.ndarray) -> float:
-    """Dot product: x1^T x2"""
     return np.dot(x1, x2)
 
-
 def cosine_similarity(x1: np.ndarray, x2: np.ndarray) -> float:
-    """<x1,x2> / (||x1|| * ||x2||)"""
     n1 = norm(x1)
     n2 = norm(x2)
 
@@ -21,36 +16,28 @@ def cosine_similarity(x1: np.ndarray, x2: np.ndarray) -> float:
 
     return inner_product(x1, x2) / (n1 * n2)
 
-
 def euclidean_distance(x1: np.ndarray, x2: np.ndarray) -> float:
-    """||x2 - x1||"""
     return norm(x2 - x1)
-
 
 def is_orthogonal(
     x1: np.ndarray,
     x2: np.ndarray,
     tol=1e-9
 ) -> bool:
-    """Check if <x1,x2> ≈ 0"""
     return np.isclose(inner_product(x1, x2), 0, atol=tol)
-
 
 def is_orthonormal(
     x1: np.ndarray,
     x2: np.ndarray,
     tol=1e-9
 ) -> bool:
-    """orthogonal AND both norms ≈ 1"""
     return (
         is_orthogonal(x1, x2, tol)
         and np.isclose(norm(x1), 1, atol=tol)
         and np.isclose(norm(x2), 1, atol=tol)
     )
 
-
 def is_linearly_independent(vectors: list[np.ndarray]) -> bool:
-    """Use matrix rank: independent iff rank(matrix of vectors) == number of vectors"""
 
     if len(vectors) == 0:
         return True
@@ -62,14 +49,13 @@ def is_linearly_independent(vectors: list[np.ndarray]) -> bool:
     return rank == len(vectors)
 
 
-
-x1 = np.array([1, 0])
-x2 = np.array([0, 1])
+x1 = np.array([1, 0, 1, 1, 0])
+x2 = np.array([0, 1, 1, 0, 1])
 
 print("x1 =", x1)
 print("x2 =", x2)
 
-print("\nNorm of x1:", norm(x1))
+print("Norm of x1:", norm(x1))
 
 print("Inner product:", inner_product(x1, x2))
 
