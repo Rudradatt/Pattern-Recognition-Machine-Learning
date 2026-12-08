@@ -13,37 +13,25 @@ class BayesianUpdater:
 
         self.beliefs = priors.copy()
 
-    def total_probability(
-        self,
-        likelihoods: dict[str, float]
-    ) -> float:
+    def total_probability(self, likelihoods: dict[str, float]) -> float:
 
         if set(likelihoods) != set(self.beliefs):
-            raise ValueError(
-                "Likelihoods must contain exactly the same hypotheses as priors."
-            )
+            raise ValueError("Likelihoods must match the prior hypotheses.")
 
         if any(p < 0 or p > 1 for p in likelihoods.values()):
             raise ValueError("Each likelihood must be between 0 and 1.")
 
-        probability = sum(
+        return sum(
             likelihoods[h] * self.beliefs[h]
             for h in self.beliefs
         )
 
-        return probability
-
-    def update(
-        self,
-        likelihoods: dict[str, float]
-    ) -> dict[str, float]:
+    def update(self, likelihoods: dict[str, float]) -> dict[str, float]:
 
         evidence_probability = self.total_probability(likelihoods)
 
         if evidence_probability == 0:
-            raise ValueError(
-                "Evidence has zero probability; Bayesian update is undefined."
-            )
+            raise ValueError("Evidence has zero probability.")
 
         posterior = {}
 
@@ -74,8 +62,6 @@ if __name__ == "__main__":
 
     print("Running bayes.py tests...\n")
 
-    # Test 1: Box and ball problem
-
     priors = {
         "B1": 0.5,
         "B2": 0.5
@@ -90,81 +76,15 @@ if __name__ == "__main__":
 
     posterior = model.update(likelihoods)
 
-    assert abs(posterior["B1"] - 0.7272727) < 1e-6
-    assert abs(posterior["B2"] - 0.2727273) < 1e-6
+    assert abs(posterior["B1"] - 0.7272727273) < 1e-9
+    assert abs(posterior["B2"] - 0.2727272727) < 1e-9
 
-    print(" Test 1: Box and ball problem PASSED")
-    print("  Posterior:", posterior)
+    print("Test 1: Box and ball problem PASSED")
+    print("Posterior:", posterior)
 
-    # Test 2: Samar's job-selection problem
-    # Example probabilities: replace with the exact values
-    # from your worked problem when available.
+    assert abs(sum(posterior.values()) - 1.0) < 1e-9
 
-    priors = {
-        "Job1": 0.6,
-        "Job2": 0.4
-    }
-
-    likelihoods = {
-        "Job1": 0.7,
-        "Job2": 0.3
-    }
-
-    model = BayesianUpdater(priors)
-
-    posterior = model.update(likelihoods)
-
-    expected_job1 = (0.7 * 0.6) / ((0.7 * 0.6) + (0.3 * 0.4))
-
-    assert abs(posterior["Job1"] - expected_job1) < 1e-9
-
-    print(" Test 2: Job-selection Bayes calculation PASSED")
-    print("  Posterior:", posterior)
-
-    # Test 3: Sequential fraud detection
-
-    priors = {
-        "Fraud": 0.2,
-        "NotFraud": 0.8
-    }
-
-    evidence_stream = [
-        {
-            "Fraud": 0.8,
-            "NotFraud": 0.3
-        },
-        {
-            "Fraud": 0.8,
-            "NotFraud": 0.3
-        }
-    ]
-
-    model = BayesianUpdater(priors)
-
-    history = model.sequential_update(evidence_stream)
-
-    first_posterior = history[0]
-    second_posterior = history[1]
-
-    print("  After first flag:", first_posterior)
-    print("  After second flag:", second_posterior)
-
-    assert abs(first_posterior["Fraud"] - 0.4) < 1e-9
-
-    assert abs(second_posterior["Fraud"] - 0.64) < 1e-9
-
-    print(" Test 3: Sequential fraud detection PASSED")
-
-    # Test 4: Probability normalization
-
-    assert abs(sum(priors.values()) - 1.0) < 1e-9
-
-    for posterior in history:
-        assert abs(sum(posterior.values()) - 1.0) < 1e-9
-
-    print(" Test 4: Probability normalization PASSED")
-
-    # Test 5: Total probability
+    print("Test 2: Posterior normalization PASSED")
 
     model = BayesianUpdater({
         "H1": 0.5,
@@ -178,27 +98,37 @@ if __name__ == "__main__":
         "H3": 0.1
     })
 
-    expected_probability = (
-        0.5 * 0.8 +
-        0.3 * 0.3 +
-        0.2 * 0.1
-    )
+    assert abs(probability - 0.51) < 1e-9
 
-    assert abs(probability - expected_probability) < 1e-9
+    print("Test 3: Total probability PASSED")
 
-    print("Test 5: Total probability PASSED")
+    model = BayesianUpdater({
+        "Fraud": 0.2,
+        "NotFraud": 0.8
+    })
 
-    # Test 6: Invalid prior probabilities
+    evidence_stream = [
+        {"Fraud": 0.8, "NotFraud": 0.3},
+        {"Fraud": 0.8, "NotFraud": 0.3}
+    ]
+
+    history = model.sequential_update(evidence_stream)
+
+    assert len(history) == 2
+    assert abs(history[0]["Fraud"] - 0.4) < 1e-9
+    assert abs(history[1]["Fraud"] - 0.64) < 1e-9
+
+    for step in history:
+        assert abs(sum(step.values()) - 1.0) < 1e-9
+
+    print("Test 4: Sequential updating PASSED")
+    print("After first evidence:", history[0])
+    print("After second evidence:", history[1])
 
     try:
-        BayesianUpdater({
-            "H1": 0.6,
-            "H2": 0.6
-        })
+        BayesianUpdater({"H1": 0.6, "H2": 0.6})
         assert False
     except ValueError:
-        print(" Test 6: Invalid priors detected")
+        print("Test 5: Invalid priors detected")
 
-    
-    print("ALL BAYES TESTS PASSED")
-    
+    print("ALL CURRENT BAYES TESTS PASSED")
