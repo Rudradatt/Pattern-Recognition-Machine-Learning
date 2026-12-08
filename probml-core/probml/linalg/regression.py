@@ -3,7 +3,7 @@ import numpy as np
 try:
     from probml.linalg.projection import gram_schmidt
 except ModuleNotFoundError:
-    from projection import gram_schmidt
+    from probml.linalg.projection import gram_schmidt
 
 
 class LinearRegression:

@@ -1,6 +1,10 @@
 import numpy as np
 
-from vector_space import inner_product, norm, is_orthogonal
+from probml.linalg.vector_space import (
+    inner_product,
+    norm,
+    is_orthogonal
+)
 
 
 def project(v: np.ndarray, u: np.ndarray) -> np.ndarray:

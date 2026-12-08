@@ -1,0 +1,12 @@
+Metadata-Version: 2.4
+Name: probml-core
+Version: 0.1.0
+Summary: Probability and Machine Learning Core Library
+Requires-Python: >=3.10
+Requires-Dist: numpy>=1.23
+Requires-Dist: scipy>=1.9
+Requires-Dist: matplotlib>=3.6
+Provides-Extra: dev
+Requires-Dist: pytest>=7.0; extra == "dev"
+Requires-Dist: scikit-learn>=1.2; extra == "dev"
+Requires-Dist: jupyter>=1.0; extra == "dev"
