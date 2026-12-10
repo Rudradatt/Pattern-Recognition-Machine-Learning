@@ -30,7 +30,7 @@ class KNN:
 
     def neighbours(self, x):
         d = np.array([distance(x, xi, self.metric) for xi in self.X_])
-        order = np.argsort(d, kind="stable")[: self.k]
+        order = np.argsort(d, kind="stable")[:self.k]
         return [(int(i), float(d[i]), self.y_[i]) for i in order]
 
     def predict_one(self, x):

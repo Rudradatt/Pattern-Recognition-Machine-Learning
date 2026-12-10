@@ -21,7 +21,8 @@ def test_pca_vs_sklearn():
 
 def test_ridge_vs_sklearn():
     rng = np.random.default_rng(0)
-    X = rng.normal(size=(50, 3)); y = X @ [1, -2, 0.5] + 3 + rng.normal(0, .1, 50)
+    X = rng.normal(size=(50, 3))
+    y = X @ [1, -2, 0.5] + 3 + rng.normal(0, .1, 50)
     mine = ridge_fit(X, y, 2.0)
     sk_r = Ridge(alpha=2.0).fit(X, y)
     assert np.allclose(mine[0], sk_r.intercept_) and np.allclose(mine[1:], sk_r.coef_)

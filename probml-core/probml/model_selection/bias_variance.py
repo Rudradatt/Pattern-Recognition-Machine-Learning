@@ -21,7 +21,7 @@ def bias_variance(f, degree, lam=0.0, sigma=0.3, n_train=30, n_sets=300,
         y = f(x) + rng.normal(0, sigma, n_train)
         theta = ridge_fit(poly_features(x, degree), y, lam)
         preds[s] = theta[0] + poly_features(x_test, degree) @ theta[1:]
-    fbar = preds.mean(0)                                  # ensemble average
+    fbar = preds.mean(0)  # average prediction across training sets
     bias2 = float(((f(x_test) - fbar) ** 2).mean())
     var = float(preds.var(0).mean())
     return {"bias2": bias2, "variance": var, "noise": sigma ** 2,

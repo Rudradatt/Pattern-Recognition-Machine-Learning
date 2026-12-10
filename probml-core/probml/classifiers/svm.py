@@ -17,7 +17,7 @@ class LinearSVM:
         w, b = np.zeros(d), 0.0
         for t in range(1, self.epochs + 1):
             m = y * (X @ w + b)
-            viol = m < 1                                   # points with slack
+            viol = m < 1  # points with slack
             gw = w - self.C * (y[viol, None] * X[viol]).sum(0)
             gb = -self.C * y[viol].sum()
             step = self.lr / np.sqrt(t)

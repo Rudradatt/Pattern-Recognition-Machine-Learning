@@ -14,7 +14,7 @@ def sigmoid(z):
 
 def softmax(Z):
     Z = np.asarray(Z, float)
-    Z = Z - Z.max(axis=-1, keepdims=True)  # numerical stability
+    Z = Z - Z.max(axis=-1, keepdims=True)  # shift by max for numerical stability
     E = np.exp(Z)
     return E / E.sum(axis=-1, keepdims=True)
 
@@ -66,7 +66,7 @@ class SoftmaxRegression:
         N, d = X.shape
         self.classes_ = np.unique(y)
         K = len(self.classes_)
-        Y = (y[:, None] == self.classes_[None, :]).astype(float)  # one-hot
+        Y = (y[:, None] == self.classes_[None, :]).astype(float)  # one-hot encode targets
         self.W_, self.b_ = np.zeros((d, K)), np.zeros(K)
         self.loss_history_ = []
         for _ in range(self.epochs):

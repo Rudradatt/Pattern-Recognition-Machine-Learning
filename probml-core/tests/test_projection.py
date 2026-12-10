@@ -25,7 +25,7 @@ def gaussian_log_likelihood(params, data):
 def test_bernoulli_scipy_mle():
     data = np.array([1] * 11 + [0] * 27)
     result = mle_generic(bernoulli_log_likelihood, data, 0.5, method="scipy",
-                        bounds=[(1e-9, 1 - 1e-9)])
+                         bounds=[(1e-9, 1 - 1e-9)])
     assert result == pytest.approx(Bernoulli.fit_mle(data).p, abs=1e-5)
 
 

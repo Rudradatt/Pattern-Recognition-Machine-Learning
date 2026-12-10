@@ -11,13 +11,13 @@ class PCA:
         self.mean_ = X.mean(0)
         Xc = X - self.mean_
         self.cov_ = Xc.T @ Xc / X.shape[0]
-        vals, vecs = np.linalg.eigh(self.cov_)           # symmetric matrix
+        vals, vecs = np.linalg.eigh(self.cov_)  # cov_ is symmetric, so eigh is exact
         order = np.argsort(vals)[::-1]
         vals, vecs = vals[order], vecs[:, order]
-        for j in range(vecs.shape[1]):                   # deterministic sign
+        for j in range(vecs.shape[1]):  # enforce deterministic sign via largest-magnitude entry
             if vecs[np.argmax(np.abs(vecs[:, j])), j] < 0:
                 vecs[:, j] = -vecs[:, j]
-        self.eigenvalues_, self.components_ = vals, vecs.T   # rows = PCs
+        self.eigenvalues_, self.components_ = vals, vecs.T  # store PCs as rows
         self.explained_variance_ratio_ = vals / vals.sum()
         return self
 
